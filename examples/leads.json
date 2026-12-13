@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Junior SOC Analyst",
+    "company": "Fictional Lab",
+    "url": "https://example.com/job/1?utm_source=demo",
+    "language": "English"
+  },
+  {
+    "title": "Junior SOC Analyst",
+    "company": "Fictional Lab",
+    "url": "https://example.com/job/1",
+    "language": "English"
+  },
+  {
+    "title": "IT Support",
+    "company": "Example Company",
+    "url": "https://example.org/job/2",
+    "language": "unknown"
+  }
+]

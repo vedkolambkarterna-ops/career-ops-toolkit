@@ -1,0 +1,31 @@
+{
+  "requirements": [
+    {
+      "tag": "Python",
+      "mandatory": true
+    },
+    {
+      "tag": "German C1",
+      "mandatory": true
+    },
+    {
+      "tag": "Security monitoring"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "Fictional course transcript",
+      "tags": [
+        "Python"
+      ]
+    },
+    {
+      "id": "E2",
+      "source": "Fictional lab report",
+      "tags": [
+        "Security monitoring"
+      ]
+    }
+  ]
+}
