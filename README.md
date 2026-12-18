@@ -26,6 +26,19 @@ python -m unittest -v
 
 The samples contain fictional employers and evidence. No network access, API keys, personal data or automated submissions are required. The triage tool does not verify that links are live or infer visa eligibility. Evidence tags must be verified by the applicant; matching tags do not establish qualification. The database is local and ignored by Git.
 
+## Sample output excerpt
+
+The first lead scores two points for SOC and two for English. The deduplication key drops tracking parameters and default HTTP or HTTPS ports while keeping other ports and job IDs. Availability stays unverified.
+
+```json
+{
+  "title": "Junior SOC Analyst",
+  "url_key": "https://example.com/job/1",
+  "score": 4,
+  "availability": "unverified"
+}
+```
+
 ## Roadmap
 
 - Add employer ATS adapters with canonical-link verification.

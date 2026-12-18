@@ -5,6 +5,12 @@ from evidence_gate import assess
 from tracker import init, add, change, entries
 
 class LeadTests(unittest.TestCase):
+    def test_port_normalization(self):
+        base = "https://example.com/job"
+        self.assertEqual(canonical_key("https://EXAMPLE.com:443/job"), base)
+        self.assertNotEqual(canonical_key("https://example.com:8443/job"), base)
+        self.assertEqual(canonical_key("http://[::1]:80/job"), "http://[::1]/job")
+
     def test_dedup(self):
         a = dict(title="SOC Analyst",url="https://example.com/job/1",language="English")
         self.assertEqual(len(triage([a,{**a,"url":a["url"]+"?utm_source=a"}])),1)

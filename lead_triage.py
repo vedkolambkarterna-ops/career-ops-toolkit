@@ -10,9 +10,14 @@ def canonical_key(url):
     p = urlsplit(url)
     if p.scheme.lower() not in ("https", "http") or not p.hostname or p.username or p.password:
         raise ValueError("Expected a public HTTP(S) URL without credentials")
+    host = p.hostname.lower()
+    if ":" in host:
+        host = f"[{host}]"
+    if p.port is not None and p.port != {"https": 443, "http": 80}[p.scheme]:
+        host += f":{p.port}"
     query = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
              if not k.lower().startswith("utm_") and k.lower() not in {"fbclid", "gclid"}]
-    return urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path or "/", urlencode(sorted(query)), ""))
+    return urlunsplit((p.scheme.lower(), host, p.path or "/", urlencode(sorted(query)), ""))
 
 def triage(leads):
     seen = set()
