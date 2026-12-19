@@ -6,12 +6,17 @@ Local-first tools for organizing a job search without inventing evidence or auto
 
 | Module | Purpose |
 | --- | --- |
+| [ScamShield](scamshield/) | Review job offers and messages for five common warning signs offline |
 | [Job lead triage](lead_triage.py) | Deduplicate a local lead export and prioritize role relevance |
 | [Evidence gate](evidence_gate.py) | Compare explicit job requirements with tagged candidate evidence |
 | [Application tracker](tracker.py) | Track applied, not applied and missed states in a local SQLite database |
 | [AI skills](skills/) | Reusable agent instructions for reviewing evidence and applications |
 
 ## Run
+
+For ScamShield, open [scamshield/index.html](scamshield/index.html) locally in a browser. Select **Job offer** and then **Review message** to try a fictional upfront fee request. The tool uses phrase rules and cannot verify an employer.
+
+### Python modules
 
 Python 3.10+; standard library only. From this directory:
 
