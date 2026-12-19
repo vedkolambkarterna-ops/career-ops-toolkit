@@ -39,6 +39,37 @@ The first lead scores two points for SOC and two for English. The deduplication 
 }
 ```
 
+## Review mandatory and optional gaps
+
+Remove the fictional lab report from the example. Security monitoring becomes a gap, but only German C1 appears in the mandatory list. Python still has a source to review.
+
+Run from the repository root in Bash or Zsh.
+
+```sh
+python <<'PY'
+import json
+from evidence_gate import assess
+
+with open("examples/evidence.json", encoding="utf-8") as source:
+    data = json.load(source)
+
+data["evidence"] = [e for e in data["evidence"] if e["id"] != "E2"]
+report = assess(data)
+for row in report["requirements"]:
+    print(row["requirement"], row["status"])
+print("Mandatory gaps", report["mandatory_gaps"])
+PY
+```
+
+Expected output
+
+```text
+Python review_evidence
+German C1 gap
+Security monitoring gap
+Mandatory gaps ['German C1']
+```
+
 ## Roadmap
 
 - Add employer ATS adapters with canonical-link verification.
