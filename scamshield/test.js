@@ -18,4 +18,21 @@ for(const [input,n] of [[examples[0],1],[examples[1],2],[examples[2],0],['send y
 }
 elements.clear.onclick()
 assert.equal(elements.msg.value,'')
-console.log('9 message cases and reset passed')
+
+// Repeated phrases count once per category, even across Unicode variants.
+elements.msg.value = 'URGENT! Act now. Pay a fee by wire transfer. Send your ＯＴＰ. Install AnyDesk.'
+elements.review.onclick()
+assert.equal(elements.heading.textContent, '5 warning signs')
+assert.equal(elements.items.children.length, 5)
+
+// Editing a previous match must remove stale advice before the next review.
+elements.msg.value = examples[2]
+elements.msg.oninput()
+assert.equal(elements.heading.textContent, 'Ready when you are')
+assert.equal(elements.items.children.length, 0)
+elements.review.onclick()
+assert.equal(elements.heading.textContent, 'No phrases matched')
+elements.msg.value = '  '
+elements.review.onclick()
+assert.equal(elements.heading.textContent, 'Enter a message first')
+console.log('Message cases, rule deduplication and review state checks passed')
