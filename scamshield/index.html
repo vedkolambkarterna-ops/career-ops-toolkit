@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>ScamShield · Message review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ed;color:#142f30;font:17px/1.5 system-ui}main{width:min(980px,92%);margin:5vh auto}header{display:flex;justify-content:space-between;align-items:center;font-weight:750;border-bottom:1px solid #bbc9c1;padding-bottom:18px}small{font-size:13px;font-weight:600}h1{font-size:clamp(34px,6vw,65px);letter-spacing:-.05em;line-height:1.04;margin-bottom:16px}section{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:32px 0}article{background:white;border:1px solid #d5dcd5;border-radius:20px;padding:24px}article+article{background:#123d3c;color:white}h2{font-size:23px;margin:10px 0}button,textarea{font:inherit;color:inherit}button{background:#e8f1eb;border:none;border-radius:9px;padding:9px 13px;cursor:pointer;font-size:15px;font-weight:650;margin:4px 2px}button:hover{background:#d1e4d6}textarea{width:100%;border:1px solid #92aca4;border-radius:10px;padding:14px;resize:vertical;min-height:170px;margin:14px 0}#review{background:#c9f779;padding:13px 22px}#result small{color:#c9f779;letter-spacing:.1em}li{margin:12px 0}ul{padding-left:20px}footer{font-size:14px} @media(max-width:720px){section{grid-template-columns:1fr}article{padding:18px}}
+</style>
+<main><header>◈ ScamShield <small>Offline · English · v0.1</small></header>
+<h1>Pause before you reply.</h1>
+<p>Check a message for common scam tactics. Remove names, passwords and personal details first.</p>
+<section><article><label for="msg"><b>Message</b></label><p>Try a fictional example</p>
+<button data-demo="You are hired! Pay a refundable fee today to receive your equipment.">Job offer</button>
+<button data-demo="Your account will be locked. Send your OTP immediately.">SMS</button>
+<button data-demo="Thanks for applying. Are you available for an interview on Tuesday?">Email</button>
+<textarea id="msg" maxlength="12000" autocomplete="off" spellcheck="false" placeholder="Paste up to 12,000 characters here"></textarea>
+<button id="review">Review message →</button><button id="clear">Clear</button></article>
+<article id="result" aria-live="polite"><small>REVIEW</small><h2 id="heading">Ready when you are</h2><ul id="items"></ul><p id="note">Choose an example or paste a message, then select Review message.</p></article></section>
+<footer>ScamShield uses simple phrase rules. It can miss scams or flag genuine messages. It cannot verify senders or links. This page sends no messages to a server and saves no history.</footer></main>
+<script>
+const rules = [
+[/\b(?:refundable fee|upfront (?:fee|payment)|processing fee|equipment deposit|pay (?:a |the )?(?:fee|deposit))\b/i,'Upfront payment','Confirm any charge with the organization through a separate channel.'],
+[/\b(?:send|share|provide|confirm|tell me|enter)\b.{0,35}\b(?:otp|one[- ]time (?:code|password)|verification code|password|pin)\b/i,'Secret requested','Keep passwords and one-time codes private.'],
+[/\b(?:immediately|urgent|within \d+ (?:minutes?|hours?)|account will be (?:locked|suspended)|act now)\b/i,'Time pressure','Pause and check the claim independently.'],
+[/\b(?:gift cards?|bitcoin|crypto(?:currency)?|wire transfer)\b/i,'Payment method','Check the recipient and whether the payment can be reversed.'],
+[/\b(?:install|download)\b.{0,35}\b(?:anydesk|teamviewer|remote access)\b/i,'Remote access','Do not grant device access to an unverified caller.']
+]
+const el=id=>document.getElementById(id)
+const msg=el('msg')
+function reset(){
+ el('heading').textContent='Ready when you are'
+ el('items').replaceChildren()
+ el('note').textContent='Choose an example or paste a message, then select Review message.'
+}
+msg.oninput=reset
+document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{msg.value=b.dataset.demo;reset()})
+el('clear').onclick=()=>{msg.value='';reset();msg.focus()}
+el('review').onclick=()=>{
+ reset()
+ const input=msg.value.normalize('NFKC').replace(/\s+/g,' ').trim()
+ if(!input){el('heading').textContent='Enter a message first';msg.focus();return}
+ const hits=rules.filter(([pattern])=>pattern.test(input))
+ el('heading').textContent=hits.length?hits.length+' warning sign'+(hits.length===1?'':'s'):'No phrases matched'
+ for(const [,label,advice] of hits){
+  const li=document.createElement('li')
+  const strong=document.createElement('strong')
+  strong.textContent=label
+  li.append(strong,document.createElement('br'),advice)
+  el('items').append(li)
+ }
+ el('note').textContent='A scam can still pass this check. Verify the sender using contact details you already trust.'
+}
+</script></html>
